@@ -1,9 +1,20 @@
+import matchers from "@testing-library/jest-dom/matchers";
+import { cleanup } from "@testing-library/react";
 import React from "react";
-import { vi, afterEach } from "vitest";
+import { vi, afterEach, expect } from "vitest";
 
 global.React = React;
 
+global.ResizeObserver = vi.fn().mockImplementation(() => ({
+  observe: vi.fn(),
+  unobserve: vi.fn(),
+  disconnect: vi.fn(),
+}));
+
+expect.extend(matchers);
+
 afterEach(() => {
+  cleanup();
   vi.resetAllMocks();
 });
 

@@ -3,28 +3,36 @@ import userEvent from "@testing-library/user-event";
 import * as Tooltip from "@radix-ui/react-tooltip";
 import React from "react";
 import type { Mock } from "vitest";
-import { vi } from "vitest";
+import { vi, beforeEach } from "vitest";
 
+import { useLocale } from "@calcom/lib/hooks/useLocale";
+import { useCompatSearchParams } from "@calcom/lib/hooks/useCompatSearchParams";
 import { Button } from "@calcom/ui/components/button";
 
 import { AttributeForm } from "../AttributesForm";
 
-vi.mock("@calcom/lib/hooks/useLocale", () => ({
-  useLocale: vi.fn(() => ({
-    t: (key: string) => key,
+vi.mock("@calcom/lib/hooks/useLocale");
+vi.mock("@calcom/lib/hooks/useCompatSearchParams");
+vi.mock("next/navigation", () => ({
+  useRouter: vi.fn(() => ({
+    push: vi.fn(),
   })),
+  usePathname: vi.fn(() => "/settings/organizations/attributes"),
 }));
 
-vi.mock("next/navigation", async (importOriginal) => {
-  const actual = await importOriginal<typeof import("next/navigation")>();
-  return {
-    ...actual,
-    useRouter: vi.fn(() => ({
-      push: vi.fn(() => {
-        return;
-      }),
-    })),
-  };
+beforeEach(() => {
+  vi.mocked(useLocale).mockReturnValue({
+    t: (key: string) => key,
+    i18n: { language: "en" },
+  } as ReturnType<typeof useLocale>);
+  vi.mocked(useCompatSearchParams).mockReturnValue(new URLSearchParams());
+
+  // Re-setup ResizeObserver mock after vi.resetAllMocks() clears it
+  global.ResizeObserver = vi.fn().mockImplementation(() => ({
+    observe: vi.fn(),
+    unobserve: vi.fn(),
+    disconnect: vi.fn(),
+  }));
 });
 
 type InitialOption = {
