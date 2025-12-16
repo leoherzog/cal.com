@@ -1,6 +1,7 @@
 "use client";
 
-import { TeamOrgFeaturesSettings } from "@calcom/features/feature-opt-in/components/TeamOrgFeaturesSettings";
+import { FeaturesSettings } from "@calcom/features/feature-opt-in/components/FeaturesSettings";
+import { useTeamFeatureOptIn } from "@calcom/features/feature-opt-in/hooks";
 import SettingsHeader from "@calcom/features/settings/appDir/SettingsHeader";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 
@@ -10,13 +11,14 @@ interface TeamFeaturesViewProps {
 
 const TeamFeaturesView = ({ teamId }: TeamFeaturesViewProps) => {
   const { t } = useLocale();
+  const featureOptIn = useTeamFeatureOptIn(teamId);
 
   return (
     <SettingsHeader
       title={t("features")}
       description={t("feature_opt_in_team_description")}
       borderInShellHeader={true}>
-      <TeamOrgFeaturesSettings entityId={teamId} entityType="team" />
+      <FeaturesSettings featureOptIn={featureOptIn} />
     </SettingsHeader>
   );
 };

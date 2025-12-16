@@ -1,5 +1,4 @@
 import { _generateMetadata } from "app/_utils";
-import { redirect } from "next/navigation";
 
 import OrganizationFeaturesView from "~/settings/organizations/features-view";
 
@@ -15,13 +14,9 @@ export const generateMetadata = async () =>
   );
 
 const Page = async () => {
-  const session = await validateUserHasOrgAdmin();
+  await validateUserHasOrgAdmin();
 
-  if (!session?.user.profile?.organizationId) {
-    return redirect("/settings/profile");
-  }
-
-  return <OrganizationFeaturesView organizationId={session.user.profile.organizationId} />;
+  return <OrganizationFeaturesView />;
 };
 
 export default Page;
