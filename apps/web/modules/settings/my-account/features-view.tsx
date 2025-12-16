@@ -1,16 +1,15 @@
 "use client";
 
+import { getOptInFeatureConfig } from "@calcom/features/feature-opt-in/config";
+import type { FeatureState } from "@calcom/features/flags/config";
+import SettingsHeader from "@calcom/features/settings/appDir/SettingsHeader";
 import { useLocale } from "@calcom/lib/hooks/useLocale";
 import { trpc } from "@calcom/trpc/react";
 import { Alert } from "@calcom/ui/components/alert";
 import { ToggleGroup } from "@calcom/ui/components/form";
 import { SettingsToggle } from "@calcom/ui/components/form";
-import { showToast } from "@calcom/ui/components/toast";
 import { SkeletonText } from "@calcom/ui/components/skeleton";
-import SettingsHeader from "@calcom/features/settings/appDir/SettingsHeader";
-
-import type { FeatureState } from "@calcom/features/flags/config";
-import { getOptInFeatureConfig } from "@calcom/features/feature-opt-in/config";
+import { showToast } from "@calcom/ui/components/toast";
 
 const FeaturesView = () => {
   const { t } = useLocale();
@@ -50,7 +49,7 @@ const FeaturesView = () => {
   if (featuresQuery.isLoading || autoOptInQuery.isLoading) {
     return (
       <SettingsHeader
-        title={t("feature_opt_in")}
+        title={t("features")}
         description={t("feature_opt_in_description")}
         borderInShellHeader={true}>
         <div className="space-y-4">
@@ -72,7 +71,7 @@ const FeaturesView = () => {
 
   return (
     <SettingsHeader
-      title={t("feature_opt_in")}
+      title={t("features")}
       description={t("feature_opt_in_description")}
       borderInShellHeader={true}>
       <div className="space-y-6">
@@ -103,7 +102,11 @@ const FeaturesView = () => {
                   {isBlocked && feature.userState === "enabled" && (
                     <Alert
                       severity="warning"
-                      title={hasOrgBlock ? t("feature_blocked_by_org_warning") : t("feature_blocked_by_team_warning")}
+                      title={
+                        hasOrgBlock
+                          ? t("feature_blocked_by_org_warning")
+                          : t("feature_blocked_by_team_warning")
+                      }
                       className="mt-3"
                     />
                   )}
